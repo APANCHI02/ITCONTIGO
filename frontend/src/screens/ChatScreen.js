@@ -30,6 +30,7 @@ const ChatScreen = () => {
 
     const userMessage = newMessages[0];//contiene el mensaje que estamos enviando
     const botResponse = await sendMessageToChatbot(userMessage.text);//usamos la propiedad text de ese objeto
+    
 
     // Detectar si la respuesta es una URL de imagen
     const isImage = typeof botResponse === "string" && botResponse.startsWith("http");
@@ -42,7 +43,11 @@ const ChatScreen = () => {
         _id: 2, 
         name: "Chatbot",
         avatar: require("../../assets/pikito.png"), 
+        
       },
+      ...(isImage
+        ? { image: botResponse } // Si es una imagen, usa la propiedad image
+        : { text: botResponse }), // Si no, usa text
     };
 
     setMessages((prevMessages) => GiftedChat.append(prevMessages, [botMessage]));

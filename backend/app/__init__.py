@@ -8,13 +8,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 def create_app():
-<<<<<<< HEAD
     app = Flask(__name__)
     CORS(app)  # Habilitar CORS para evitar restricciones en las peticiones del frontend Permite que el frontend pueda hacer peticiones al backend sin restricciones de origen
-=======
-    app = Flask(__name__) # Crea una instancia de Flask
-    CORS(app)  # Habilitar CORS para evitar restricciones en las peticiones del frontend
->>>>>>> main
 
     # Guardar las variable de entorno previamente cargadas por load_dotenv() en la configuración de Flask
     app.config["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
